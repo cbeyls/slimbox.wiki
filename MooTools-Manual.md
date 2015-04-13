@@ -15,7 +15,7 @@ From a _design_ point of view, Slimbox is very different from Lightbox:
 
   * The code is optimized to an insane level and has been written from scratch with efficiency in mind for the mootools framework instead of the huge Prototype/Scriptaculous. The script itself is as tiny as 4kb (minified, uncompressed).
   * Slimbox can be entirely customized thanks to many options. You can change the duration of any effect, the counter text translation or even the navigtation keys.
-  * Slimbox has a much more powerful [API](MooToolsAPI.md), allowing you to apply the Lightbox effect easily on any clickable element or from any script. For example, it can be easily integrated with links pointing to Flickr or Picasa Web Albums pages or with any javascript image gallery.
+  * Slimbox has a much more powerful [API](MooTools-API), allowing you to apply the Lightbox effect easily on any clickable element or from any script. For example, it can be easily integrated with links pointing to Flickr or Picasa Web Albums pages or with any javascript image gallery.
   * The Slimbox CSS are simpler and 100% valid (no more CSS hacks). Also, every visual aspect of Slimbox (including images) is specified in the CSS instead of the Javascript so it is easier to style. You may even change any border size in the CSS and Slimbox will still work fine, which means that nothing is "hard-coded" in the source code.
 
 The total download size for the required modules of mootools 1.3 + Slimbox 1.8, **both minified and gzipped**, is as small as **24 KB**. Without gzipping, it's 73 KB.
@@ -64,7 +64,7 @@ Because it was designed to be 100% compatible with Lightbox, you just need to re
 
 1. Include the script in the header of your page, after the inclusion of the mootools framework:
 
-```
+```HTML
 <script type="text/javascript" src="js/mootools.js"></script>
 <script type="text/javascript" src="js/slimbox.js"></script>
 ```
@@ -81,13 +81,13 @@ There are some options that you can specify in the form of a javascript object i
   * **imageFadeDuration:** The duration of the image fade-in animation, in milliseconds. Set it to `0` to disable this effect and make the image appear instantly. Default is `400`.
   * **captionAnimationDuration:** The duration of the caption animation, in milliseconds. Set it to `0` to disable it and make the caption appear instantly. Default is `400`.
   * **counterText:** Text value; allows you to customize, translate or disable the text of the counter which appears in the captions when multiple images are shown. Inside the text, `{x`} will be replaced by the current image index, and `{y`} will be replaced by the total number of images. Set it to `false` (boolean value, without quotes) or `""` to disable the counter display. Default is `"Image {x} of {y}"`.
-  * **closeKeys:** An array of [key codes](http://www.webonweboff.com/tips/js/event_key_codes.aspx) of the keys to press to close Slimbox. Default is `[27, 88, 67]` which means Esc (27), "x" (88) and "c" (67).
-  * **previousKeys:** An array of [key codes](http://www.webonweboff.com/tips/js/event_key_codes.aspx) of the keys to press to navigate to the previous image. Default is `[37, 80]` which means Left arrow (37) and "p" (80).
-  * **nextKeys:** An array of [key codes](http://www.webonweboff.com/tips/js/event_key_codes.aspx) of the keys to press to navigate to the next image. Default is `[39, 78]` which means Right arrow (39) and "n" (78).
+  * **closeKeys:** An array of [key codes](http://www.asquare.net/javascript/tests/KeyCode.html) of the keys to press to close Slimbox. Default is `[27, 88, 67]` which means Esc (27), "x" (88) and "c" (67).
+  * **previousKeys:** An array of [key codes](http://www.asquare.net/javascript/tests/KeyCode.html) of the keys to press to navigate to the previous image. Default is `[37, 80]` which means Left arrow (37) and "p" (80).
+  * **nextKeys:** An array of [key codes](http://www.asquare.net/javascript/tests/KeyCode.html) of the keys to press to navigate to the next image. Default is `[39, 78]` which means Right arrow (39) and "n" (78).
 
 Example of a custom options object, including french translation:
 
-```
+```JavaScript
 {
 	overlayOpacity: 0.6,
 	resizeTransition: Fx.Transitions.Elastic.easeOut,
@@ -100,13 +100,13 @@ Example of a custom options object, including french translation:
 
 2. Include the CSS file in the header of your page, or add it to an existing CSS style sheet:
 
-```
+```HTML
 <link rel="stylesheet" href="css/slimbox.css" type="text/css" media="screen" />
 ```
 
 Or, if you are using a right-to-left language:
 
-```
+```HTML
 <link rel="stylesheet" href="css/slimbox-rtl.css" type="text/css" media="screen" />
 ```
 
@@ -118,7 +118,7 @@ You can also change the fonts for the caption and the image counter, the width o
 
 Add the `rel="lightbox"` attribute to the links pointing to your full-sized images. Use the optional title attribute if you want to show a caption:
 
-```
+```HTML
 <a href="images/image-1.jpg" rel="lightbox" title="my caption">image #1</a>
 ```
 
@@ -126,7 +126,7 @@ You can even use HTML in the caption if you want. You must replace the < and > c
 
 For sets of related images that you want to group and make navigable, add a group name to the `rel` attribute just after the "lightbox" word, for example:
 
-```
+```HTML
 <a href="images/image-1.jpg" rel="lightbox-atomium">image #1</a>
 <a href="images/image-2.jpg" rel="lightbox-atomium">image #2</a>
 <a href="images/image-3.jpg" rel="lightbox-atomium">image #3</a>
