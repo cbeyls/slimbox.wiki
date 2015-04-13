@@ -40,9 +40,9 @@ You can use HTML for the image descriptions without problems. But if you insert 
   * `>` must be replaced with `&gt;`
   * `"` must be replaced with `&quot;`
 
-You don't need to do this if you set the HTML markup for the description programmatically using Javascript (see [jQuery API](jQueryAPI.md) or [MooTools API](MooToolsAPI.md)).
+You don't need to do this if you set the HTML markup for the description programmatically using Javascript (see [jQuery API](jQuery-API) or [MooTools API](MooTools-API)).
 
-You can also write a custom [linkMapper](jQueryAPI#The_linkMapper_function.md) function which will grab the whole HTML content of a paragraph in the page for example and use it as a description instead of fetching it from the "title" attribute. This way, you don't need to transform the HTML markup either.
+You can also write a custom [linkMapper](jQuery-API#the-linkmapper-function) function which will grab the whole HTML content of a paragraph in the page for example and use it as a description instead of fetching it from the "title" attribute. This way, you don't need to transform the HTML markup either.
 
 # The loading of one of my images in Slimbox takes forever. What's wrong? #
 
@@ -63,11 +63,11 @@ When you right-click on an image displayed in Slimbox, there is no option to sav
 
 However if Slimbox is opened by clicking on an image link, your visitors can right-click on that link and choose "save target as..." to save the image.
 
-If it's not enough for you and you want the visitors to be able to save the image from inside Slimbox, you can modify the "autoload code block" so that a link to the image is added automatically after the image caption. This is achieved by defining a _linkMapper_ function (see the [jQuery API](jQueryAPI.md) or [MooTools API](MooToolsAPI.md) documentation for more information). The autoload code block is located by default in _slimbox.js_ but may be moved inside the HTML page if you want. Here's the new code:
+If it's not enough for you and you want the visitors to be able to save the image from inside Slimbox, you can modify the "autoload code block" so that a link to the image is added automatically after the image caption. This is achieved by defining a _linkMapper_ function (see the [jQuery API](jQuery-API) or [MooTools API](MooTools-API) documentation for more information). The autoload code block is located by default in _slimbox.js_ but may be moved inside the HTML page if you want. Here's the new code:
 
 **jQuery version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 jQuery(function($) {
         $("a[rel^='lightbox']").slimbox({/* Put custom options here */}, function(el) {
@@ -80,7 +80,7 @@ jQuery(function($) {
 
 **mootools version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 Slimbox.scanPage = function() {
         $$($$("a").filter(function(el) {
@@ -114,7 +114,7 @@ In both cases, you need to setup the full slimbox in the parent frame (jQuery/mo
 
 **jQuery version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 jQuery(function($) {
         function scanFrame() {
@@ -132,7 +132,7 @@ jQuery(function($) {
 
 **mootools version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 Slimbox.scanPage = function() {
         function scanFrame() {
@@ -162,7 +162,7 @@ Drawbacks:
 
 **jQuery version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 jQuery(window).load(function() {
         var $ = jQuery, links = [];
@@ -177,7 +177,7 @@ jQuery(window).load(function() {
 
 **mootools version**
 
-```
+```JavaScript
 // AUTOLOAD CODE BLOCK (MAY BE CHANGED OR REMOVED)
 Slimbox.scanPage = function() {
         var links = [];
