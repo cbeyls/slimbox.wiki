@@ -1,6 +1,6 @@
 # Launching Slimbox directly from Javascript code #
 
-```
+```JavaScript
 Slimbox.open()
 ```
 
@@ -10,25 +10,25 @@ You can launch Slimbox using Javascript to display a single image or a group of 
 
 Call the `Slimbox.open()` method with the following parameters:
 
-```
+```JavaScript
 Slimbox.open(url, description, options);
 ```
 
   * **url** is _mandatory_, it's the URL of the image to display.
   * **description** is _optional_, it's the image description text.
-  * **options** is _optional_, it's a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooToolsManual#Setup.md). Example of options object: `{ captionAnimationDuration: 0, loop: true, overlayOpacity: 0.5 `}
+  * **options** is _optional_, it's a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooTools-Manual#setup). Example of options object: `{ captionAnimationDuration: 0, loop: true, overlayOpacity: 0.5 `}
 
 _Examples:_
 
-```
+```JavaScript
 Slimbox.open("tree.jpg");
 ```
 
-```
+```JavaScript
 Slimbox.open("http://externalwebsite.com/tree.jpg", "My beautiful tree");
 ```
 
-```
+```JavaScript
 Slimbox.open("tree.jpg", "", {overlayOpacity: 0.2});
 ```
 
@@ -36,7 +36,7 @@ Slimbox.open("tree.jpg", "", {overlayOpacity: 0.2});
 
 Call the `Slimbox.open()` method with the following parameters:
 
-```
+```JavaScript
 Slimbox.open(images, startImage, options);
 ```
 
@@ -46,11 +46,11 @@ Slimbox.open(images, startImage, options);
 
 _Examples:_
 
-```
+```JavaScript
 Slimbox.open([["cat.jpg", "Nice cat"], ["dog.jpg"]], 0);
 ```
 
-```
+```JavaScript
 Slimbox.open([["left.jpg"], ["middle.jpg"], ["right.jpg"]], 1, {loop: true});
 ```
 
@@ -72,7 +72,7 @@ When calling this function on DOM elements, Slimbox will register itself and wil
 
 ### Single element ###
 
-```
+```JavaScript
 $(element).slimbox(options, linkMapper);
 ```
 
@@ -83,22 +83,22 @@ where **element** is either:
 
 parameters are all _optional_:
 
-  * **options** is a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooToolsManual#Setup.md).
+  * **options** is a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooTools-Manual#setup).
   * **linkMapper** is a function. It is described further in this page.
 
 _Example:_
 
-```
+```JavaScript
 <a id="myLink" href="tree.jpg">Click Me</a>
 ```
 
-```
+```JavaScript
 $("myLink").slimbox();
 ```
 
 ### Multiple elements ###
 
-```
+```JavaScript
 $$(elements).slimbox(options, linkMapper, linksFilter);
 ```
 
@@ -116,7 +116,7 @@ Starting with mootools 1.3, selectors support is part of the mootools core and i
 
 parameters are all _optional_:
 
-  * **options** is a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooToolsManual#Setup.md).
+  * **options** is a javascript object where the keys are option names and the values depend on the key. The options are described in detail in the Slimbox [manual](MooTools-Manual#setup).
   * **linkMapper** is a function. It is described further in this page. If you want to omit this parameter, you can set it to `null`.
   * **linksFilter** is a function. It is described further in this page.
 
@@ -124,7 +124,7 @@ This is the magic part: calling the `slimbox()` function on a group of elements 
 
 _Example (using a CSS selector):_
 
-```
+```HTML
 <div id="gallery">
    <a href="tree.jpg">A tree</a>
    <a href="cat.jpg" title="Nice cat">A cat</a>
@@ -132,7 +132,7 @@ _Example (using a CSS selector):_
 </div>
 ```
 
-```
+```JavaScript
 $$("#gallery a").slimbox();
 ```
 
@@ -151,7 +151,7 @@ It returns an **array** containing 2 elements:
 
 When you don't provide a linkMapper function, a default one is used. Here is it:
 
-```
+```JavaScript
 function(el) {
 	return [el.href, el.title];
 }
@@ -165,13 +165,13 @@ _Example 1:_
 
 Let's say that you want to fetch the image description from the `alt` attribute located in a DOM image node which is a **direct child** of the link node, instead of the `title` attribute of the link node itself. The HTML code looks like this:
 
-```
+```HTML
 <a href="flower.jpg" id="mypicture"><img src="flower-thumbnail.jpg" alt="Beautiful flower" /></a>
 ```
 
 Here's the linkMapper function that you will need to use:
 
-```
+```JavaScript
 function(el) {
 	return [el.href, el.firstChild.alt];
 }
@@ -183,7 +183,7 @@ _Example 2:_
 
 This time, let's say that you want to use the image URL itself as description, so no need to fetch it from the `title` attribute of the DOM element. But you only want to keep the main part of the image URL, without the path at the beginning and without the file extension (.jpg). You will use a regular expression to achieve this. Here's what your custom linkMapper function will look like:
 
-```
+```JavaScript
 function(el) {
 	return [el.href, /[^\/]*(?=\.\w+$)/.exec(el.href)];
 }
@@ -193,7 +193,7 @@ _Example 3 (Flickr integration):_
 
 In this last example, we'll accomplish a complete Flickr integration with very little code. Let's say that we have links pointing to pages dedicated to pictures on the Flickr website. Each one of these links is surrounding an `<img>` tag, which is actually a thumbnail of the picture hosted on the Flickr website. It looks like this:
 
-```
+```HTML
 <a href="http://www.flickr.com/photos/14516334@N00/345009210/" 
 title="A bee"><img src="http://farm1.static.flickr.com/159/345009210_1f826cd5a1_t.jpg" alt="" /></a>
 ```
@@ -210,7 +210,7 @@ Last but not least, we'll filter out the link elements, only keeping those point
 
 Here's the code (using a CSS selector):
 
-```
+```JavaScript
 $$("a[href^=http://www.flickr.com/photos/] > img:first-child[src]").getParent().slimbox({}, function(el) {
 	return [el.firstChild.src.replace(/_[mts]\.(\w+)$/, ".$1"),
 		(el.title || el.firstChild.alt) + '<br /><a href="' + el.href + '">Flickr page</a>'];
@@ -231,7 +231,7 @@ It returns a boolean: `true` if the element that was passed as a parameter must 
 
 When you don't provide a linksFilter function, a default one is used. Here is it:
 
-```
+```JavaScript
 function(el) {
 	return true;
 }
@@ -243,7 +243,7 @@ _Example 1:_
 
 Let's say that you want to display all the images having the word "exclusive" somewhere in the `title` attribute value of their DOM element together in a separate "exclusive" group, and all other images together in a default group. Here is the linksFilter function that you will use:
 
-```
+```JavaScript
 function(el) {
 	return /exclusive/i.test(this.title) == /exclusive/i.test(el.title);
 }
@@ -253,7 +253,7 @@ _Example 2:_
 
 This is a very useful one. Let's say that you want to automatically group together all the images with a DOM element having the same parent node (for example, all image links inside the same `<div>` block or the same paragraph). Images with a DOM element having no parent node or being a "unique slimbox child" will be displayed individually. Here is the linksFilter function that achieves this:
 
-```
+```JavaScript
 function(el) {
 	return (this == el) || (this.parentNode && (this.parentNode == el.parentNode));
 }
@@ -265,7 +265,7 @@ _Example 3 (Lightbox behavior):_
 
 The default **autoload code block** provided with Slimbox makes use of the following linksFilter function to mimic the default behavior of Lightbox:
 
-```
+```JavaScript
 function(el) {
 	return (this == el) || ((this.rel.length > 8) && (this.rel == el.rel));
 }
@@ -284,13 +284,13 @@ In order to reverse the process and unregister Slimbox once the `slimbox()` func
 
 For a single element:
 
-```
+```JavaScript
 $(element).removeEvents("click");
 ```
 
 or for a group:
 
-```
+```JavaScript
 $$(elements).removeEvents("click");
 ```
 
