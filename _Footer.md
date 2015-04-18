@@ -1,3 +1,3 @@
-- [Official homepage of Slimbox 1 for MooTools](http://www.digitalia.be/software/slimbox)
-- [Official homepage of Slimbox 2 for jQuery](http://www.digitalia.be/software/slimbox2)
+- [Official homepage of Slimbox 1 for MooTools](http://www.digitalia.be/software/slimbox/)
+- [Official homepage of Slimbox 2 for jQuery](http://www.digitalia.be/software/slimbox2/)
 - [Support Group](http://groups.google.com/group/slimbox-support)
