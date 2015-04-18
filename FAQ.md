@@ -1,3 +1,19 @@
+**Table of Contents**
+
+- [Is Slimbox able to display Flash content (like videos), iFrames or other content?](#is-slimbox-able-to-display-flash-content-like-videos-iframes-or-other-content)
+- [Can Slimbox automatically resize my images when they are too large to be contained in the browser window?](#can-slimbox-automatically-resize-my-images-when-they-are-too-large-to-be-contained-in-the-browser-window)
+- [Slimbox display is incorrect on my website (sometimes only in a particular browser). What's wrong?](#slimbox-display-is-incorrect-on-my-website-sometimes-only-in-a-particular-browser-whats-wrong)
+- [Can I change the Slimbox images, colors, fonts, margins, border sizes?](#can-i-change-the-slimbox-images-colors-fonts-margins-border-sizes)
+- [How can I use HTML for the image descriptions?](#how-can-i-use-html-for-the-image-descriptions)
+- [The loading of one of my images in Slimbox takes forever. What's wrong?](#the-loading-of-one-of-my-images-in-slimbox-takes-forever-whats-wrong)
+- [Slimbox does not display images containing parenthesis in their URL. What's wrong?](#slimbox-does-not-display-images-containing-parenthesis-in-their-url-whats-wrong)
+- [Is there a way for the visitors of my website to save the images displayed by Slimbox?](#is-there-a-way-for-the-visitors-of-my-website-to-save-the-images-displayed-by-slimbox)
+- [I'm using sIFR and the sIFR text appears over Slimbox instead of being hidden. How can I fix that?](#im-using-sifr-and-the-sifr-text-appears-over-slimbox-instead-of-being-hidden-how-can-i-fix-that)
+- [Is it possible to open Slimbox in the parent frame when clicking on a link inside an iframe?](#is-it-possible-to-open-slimbox-in-the-parent-frame-when-clicking-on-a-link-inside-an-iframe)
+  - [Solution 1](#solution-1)
+  - [Solution 2](#solution-2)
+- [Which minification tool are you using for the main Slimbox code?](#which-minification-tool-are-you-using-for-the-main-slimbox-code)
+
 ## Is Slimbox able to display Flash content (like videos), iFrames or other content?
 
 No, Slimbox has been designed from the ground up to display **images only**, to be simple and to have the smallest code. However, some people have created Slimbox derivatives that implement these features.
