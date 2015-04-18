@@ -1,3 +1,17 @@
+**Table of Contents**
+
+- [Launching Slimbox directly from Javascript code](#launching-slimbox-directly-from-javascript-code)
+  - [Single image](#single-image)
+  - [Multiple images](#multiple-images)
+- [Enabling HTML DOM elements (such as links) to launch Slimbox when clicking](#enabling-html-dom-elements-such-as-links-to-launch-slimbox-when-clicking)
+  - [The autoload code block](#the-autoload-code-block)
+  - [The slimbox() function for HTML DOM elements](#the-slimbox-function-for-html-dom-elements)
+    - [Single element](#single-element)
+    - [Multiple elements](#multiple-elements)
+  - [The linkMapper function](#the-linkmapper-function)
+  - [The linksFilter function](#the-linksfilter-function)
+  - [Unregistering Slimbox from the DOM elements](#unregistering-slimbox-from-the-dom-elements)
+
 # Launching Slimbox directly from Javascript code #
 
 ```JavaScript
